@@ -178,7 +178,7 @@ To enable a PostgreSQL JNDI resource, provide the following environment variable
 
 In geoserver, you can then reference this JNDI resource using the name `java:comp/env/jdbc/postgres` (if using default).
 
-Note: previously the JNDI settings lived in a custom `context.xml`, but their contents are now included in `server.xml`.
+Note: previously the JNDI settings lived in a custom `context.xml`, but their contents are now included in `server.xml`. A custom `context.xml` can still be mounted as a config override (see below).
 
 
 ## How to use custom (tomcat) configuration files
@@ -186,6 +186,7 @@ Note: previously the JNDI settings lived in a custom `context.xml`, but their co
 This image provides default (tomcat) configurations that are located in the `./config/` subdir.
 
 * `server.xml` (security hardened version by default)
+* `context.xml` (optional; no default is provided, the tomcat default is used unless you mount one)
 
 In case you want to fully overwrite such a config file, you can do so by mounting it to the `/opt/config_overrides/` directory of a container.
 The `startup.sh` script will then copy (and overwrite) these files to the catalina conf directory before starting tomcat.

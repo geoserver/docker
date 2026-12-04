@@ -5,7 +5,7 @@ echo "Welcome to GeoServer $GEOSERVER_VERSION"
 # POSTGRES_JNDI_ENABLED is "true". The block is wrapped in
 # <!-- POSTGRES_JNDI_RESOURCE_BEGIN --> ... <!-- POSTGRES_JNDI_RESOURCE_END -->
 # markers in the default server.xml / server-https.xml templates. Applying the
-# filter before envsubst ensures that credentials (e.g. POSTGRES_JNDI_PASSWORD)
+# filter before envsubst ensures that credentials (e.g. POSTGRES_PASSWORD)
 # are never substituted into the rendered file when JNDI is disabled.
 function maybe_strip_jndi_resource() {
   if [ "${POSTGRES_JNDI_ENABLED}" = "true" ]; then
@@ -186,6 +186,9 @@ if [ "${CORS_ENABLED}" = "true" ]; then
     fi
   fi
 fi
+
+# Use a custom "context.xml" if the user mounted one into the container (there is no default)
+copy_custom_config "context.xml"
 
 # Use a custom "server.xml" if the user mounted one into the container
 copy_custom_config "server.xml"
