@@ -17,6 +17,11 @@ on:
         required: false
         type: string
         default: 'geoserver-release-jdk17'
+      suffix:
+        description: 'Optional tag suffix appended to the built image tag (e.g. ".1" for a fix rebuild). The bare version tag is NOT pushed, only {version}{suffix} and the -latest alias.'
+        required: false
+        type: string
+        default: ''
   push:
     branches:
       - ci/publish-test
@@ -101,6 +106,9 @@ jobs:
           VERSION="${{ inputs.version }}"
           BUILD="${{ inputs.build_number }}"
           JENKINS_JOB="${{ inputs.jenkins_job }}"
+          SUFFIX="${{ inputs.suffix }}"
+
+          echo "suffix=$SUFFIX" >> $GITHUB_OUTPUT
 
           if [ -z "$VERSION" ]; then
             VERSION="3.1-SNAPSHOT"
@@ -186,6 +194,12 @@ jobs:
             fi
           fi
           
+          # Apply optional tag suffix (e.g. ".1" for a fix rebuild) so the bare
+          # version tag is NOT pushed - only {version}{suffix} and the -latest alias.
+          if [ -n "$SUFFIX" ]; then
+            PRIMARY_TAG="${PRIMARY_TAG}${SUFFIX}"
+          fi
+
           echo "branch=$BRANCH" >> $GITHUB_OUTPUT
           echo "is_nightly=$IS_NIGHTLY" >> $GITHUB_OUTPUT
           echo "primary_tag=$PRIMARY_TAG" >> $GITHUB_OUTPUT

@@ -1,3 +1,9 @@
+# Base images are pinned by digest for reproducible builds.
+# eclipse-temurin:21-jdk-noble  -> sha256:43151467884a80872f6b3683c08969a8d07188ce3d0c357da52bb7e931c350c1  (Temurin 21.0.13.1, current as of 2026-12)
+# tomcat:11.0.29-jdk21-temurin-noble -> sha256:06185715374f3f61789566da172a9d38a002da5a6fc946c6b05493df10dfbe13  (Java 21.0.13.1)
+#
+# CI (publish.yml) overrides these with --build-arg + --pull on floating tags so that
+# multi-arch (amd64 + arm64) always gets the latest platform image at build time.
 ARG BUILDER_BASE_IMAGE=eclipse-temurin:21.0.13.1_2-jdk-noble@sha256:43151467884a80872f6b3683c08969a8d07188ce3d0c357da52bb7e931c350c1
 
 ARG GEOSERVER_BASE_IMAGE=tomcat:11.0.29-jdk21-temurin-noble@sha256:06185715374f3f61789566da172a9d38a002da5a6fc946c6b05493df10dfbe13
